@@ -131,12 +131,16 @@ async function descargar(v) {
 async function mostrar() {
   progreso("Abriendo…", 1);
   const f = $("vista");
-  if ("serviceWorker" in navigator) {
-    await navigator.serviceWorker.ready;
+  // con service worker listo se abre por dirección propia; si no está (navegador que no lo permite, o tarda más de
+  // 3 s), se abre directo desde lo guardado: anda igual, sólo que sin la dirección «plataforma.html»
+  const listo = "serviceWorker" in navigator
+    ? await Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 3000))])
+    : false;
+  if (listo) {
     f.src = "plataforma.html?v=" + encodeURIComponent(localStorage.getItem("cmd-version") || "") + location.hash;
   } else {
     const r = await (await caches.open(CACHE_PLAT)).match("plataforma.html");
-    f.src = URL.createObjectURL(await r.blob());
+    f.src = URL.createObjectURL(await r.blob()) + location.hash;
   }
   ver(null);
   const {data} = await sb.auth.getSession();

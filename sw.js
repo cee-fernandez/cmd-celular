@@ -2,7 +2,7 @@
 // 1) Guarda la pantalla de ingreso para que abra sin señal.
 // 2) Sirve la plataforma desde el caché del teléfono: la página la baja (con sesión) y la deja en CACHE_PLAT bajo
 //    «plataforma.html»; acá sólo se entrega lo que ya está guardado. Sin sesión no hay nada guardado: 404.
-const CACHE_APP = "cmd-app-v1";
+const CACHE_APP = "cmd-app-v2";
 const CACHE_PLAT = "cmd-plataforma";
 const APP = ["./", "index.html", "app.js", "config.js", "manifest.webmanifest", "icono-192.png", "icono-512.png",
   "icono-apple-180.png", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"];
